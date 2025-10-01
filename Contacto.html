@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Contacto</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme:{ extend:{ colors:{ neonblue:'#22d3ee', neonpink:'#ff6ab6', darkbg:'#07102a', darkcard:'#0b1b2b' }, fontFamily:{ sans:['Inter','ui-sans-serif','system-ui'] } } }
+    }
+      </script>
+  <style>.neon{ text-shadow:0 0 10px rgba(34,211,238,.85); }</style>
+</head>
+<body class="bg-darkbg text-gray-100 font-sans">
+<!-- NAV -->
+<header class="fixed top-0 left-0 w-full bg-black/50 backdrop-blur-sm z-50 transform -translate-y-3/4 hover:translate-y-0 transition-transform duration-500">
+  <div class="max-w-7xl mx-auto px-4 md:px-8 flex items-center justify-between h-16">
+    <div class="text-neonblue font-extrabold text-lg">Proyecto Tech</div>
+    <nav class="hidden md:flex gap-6 items-center text-sm font-medium">
+      <a href="index.html" class="text-neonyellow hover:text-white transition">Inicio</a>
+      <a href="IA.html" class="hover:text-white transition">Inteligencia Artificial</a>
+      <a href="machine_learning.html" class="hover:text-white transition">Machine Learning</a>
+      <a href="emergentes.html" class="hover:text-white transition">Tecnologías Emergentes</a>
+      <a href="Tendencias.html" class="hover:text-white transition">Tendencias</a>
+      <a href="Contacto.html" class="text-neonyellow hover:text-white transition">Contacto</a>
+    </nav>
+    <div class="md:hidden text-sm text-gray-200">Menu</div>
+  </div>
+</header>
+
+
+<main class="pt-20">
+  <section class="relative min-h-screen flex items-center justify-center text-center bg-contain bg-center"
+         style="background-image:url('img/contact.jpg')">
+    <div class="absolute inset-0 bg-black/60"></div>
+    <div class="relative z-10 px-4 md:px-8 w-full max-w-3xl">
+      <h1 class="neon text-4xl font-extrabold text-neonblue">Formulario de contacto</h1>
+      <p class="mt-3 text-gray-300">Déjanos tus datos y un comentario. Te responderemos lo antes posible.</p>
+
+      <!-- Card Form -->
+      <form id="contactForm" class="mt-8 bg-darkcard p-6 rounded-xl shadow-lg" novalidate>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="text-sm text-gray-300">Nombres</label>
+            <input type="text" id="nombre" name="nombre" required class="mt-2 w-full rounded-md bg-black/30 border border-gray-700 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-neonblue"/>
+          </div>
+          <div>
+            <label class="text-sm text-gray-300">Teléfono</label>
+            <input type="text" id="telefono" name="telefono" pattern="[0-9+\- ]{7,20}" required class="mt-2 w-full rounded-md bg-black/30 border border-gray-700 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-neonblue"/>
+          </div>
+        </div>
+
+        <div class="mt-4">
+          <label class="text-sm text-gray-300">Correo</label>
+          <input type="email" id="correo" name="correo" required class="mt-2 w-full rounded-md bg-black/30 border border-gray-700 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-neonblue"/>
+        </div>
+
+        <div class="mt-4">
+          <label class="text-sm text-gray-300">Comentario</label>
+          <textarea id="comentario" name="comentario" required class="mt-2 w-full rounded-md bg-black/30 border border-gray-700 px-3 py-2 min-h-[120px] focus:outline-none focus:ring-2 focus:ring-neonblue"></textarea>
+        </div>
+
+        <div class="mt-4 flex justify-end gap-3">
+          <button type="reset" class="bg-gray-700 text-gray-200 px-4 py-2 rounded-md hover:bg-gray-600 transition">Limpiar</button>
+          <button type="submit" class="bg-neonblue text-black px-4 py-2 rounded-md font-semibold hover:brightness-110 transition">Enviar</button>
+        </div>
+
+        <p class="text-sm text-gray-400 mt-3">Al enviar aceptas que utilicemos tus datos para responder tu consulta.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="bg-black/80 text-gray-300 py-8">
+  <div class="max-w-6xl mx-auto px-6 text-center">
+    <h2 class="text-neonblue font-bold">Universidad Espíritu Santo</h2>
+    <p>Carrera: Desarrollo de Software — Guayaquil</p>
+    <hr class="border-gray-700 my-4" />
+    <small class="text-gray-500">&copy; 2025 Universidad Espíritu Santo.</small>
+  </div>
+</footer>
+
+<script>
+  // Mismo manejador que tenías (validación sencilla + console)
+  document.getElementById('contactForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const form = e.target;
+    if(!form.checkValidity()){
+      form.reportValidity();
+      return;
+    }
+    const data = {
+      nombre: form.nombre.value.trim(),
+      telefono: form.telefono.value.trim(),
+      correo: form.correo.value.trim(),
+      comentario: form.comentario.value.trim()
+    };
+    console.log('Datos de formulario:', data);
+    alert('Gracias — tu mensaje ha sido registrado.');
+    form.reset();
+  });
+</script>
+</body>
+</html>
+

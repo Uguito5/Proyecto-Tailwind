@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Home | Proyecto Final</title>
+
+  <!-- Fuente moderna -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CDN + configuración -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            neonblue: '#22d3ee',
+            neonpink: '#ff6ab6',
+            neonyellow: '#fbbf24',
+            darkbg: '#07102a',
+            darkcard: '#0b1b2b'
+          },
+          fontFamily: {
+            sans: ['Inter','ui-sans-serif','system-ui','-apple-system','Segoe UI']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* pequeño helper para efecto neón en el título */
+    .neon-title{ text-shadow: 0 0 10px rgba(34,211,238,.9), 0 0 30px rgba(255,106,182,.12); }
+  </style>
+</head>
+<body class="bg-darkbg text-gray-100 font-sans">
+
+  <!-- NAV -->
+  <header class="fixed top-0 left-0 w-full bg-black/50 backdrop-blur-sm z-50 transform -translate-y-3/4 hover:translate-y-0 transition-transform duration-500">
+  <div class="max-w-7xl mx-auto px-4 md:px-8 flex items-center justify-between h-16">
+    <div class="text-neonblue font-extrabold text-lg">Proyecto Tech</div>
+    <nav class="hidden md:flex gap-6 items-center text-sm font-medium">
+        <a href="index.html" class="text-neonyellow hover:text-white transition">Inicio</a>
+        <a href="IA.HTML" class="hover:text-white transition">Inteligencia Artificial</a>
+        <a href="machine_learning.html" class="hover:text-white transition">Machine Learning</a>
+        <a href="emergentes.html" class="hover:text-white transition">Tecnologías Emergentes</a>
+        <a href="Tendencias.html" class="hover:text-white transition">Tendencias</a>
+        <a href="Contacto.html" class="hover:text-white transition">Contacto</a>
+      </nav>
+      <div class="md:hidden text-sm text-gray-200">Menu</div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="relative h-[72vh] flex items-center justify-center text-center bg-cover bg-center mt-16"
+           style="background-image:url('https://adpmx.com/storage/2023/08/ficha_1920x1080-copiaiStock-1274417553-1-1024x576.jpg')">
+    <div class="absolute inset-0 bg-gradient-to-b from-black/70 to-black/40"></div>
+    <div class="relative z-10 px-6">
+      <h1 class="neon-title text-4xl md:text-6xl font-extrabold text-neonblue">BIENVENIDOS A NUESTRO PROYECTO</h1>
+      <p class="mt-4 text-md md:text-xl text-gray-300">La nueva era está aquí — Te presentamos las nuevas caras que la rigen</p>
+    </div>
+  </section>
+
+  <!-- INTEGRANTES (GRID con efecto hover) -->
+  <section class="max-w-6xl mx-auto px-6 py-12">
+    <h2 class="text-3xl font-bold text-center text-neonblue mb-8">INTEGRANTES</h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- Card ejemplo 1 -->
+      <article class="bg-darkcard rounded-xl p-6 flex items-center gap-6 shadow-lg transform transition hover:-translate-y-2">
+        <img src="img/Genesis.png" alt="Genesis" class="w-28 h-28 object-cover rounded-full shadow-md" />
+        <div>
+          <h3 class="font-semibold text-lg">Génesis Solis</h3>
+          <p class="text-sm text-gray-300">Carrera: Desarrollo de Software</p>
+          <p class="text-sm text-gray-400 italic">Pasatiempo: Viajar</p>
+        </div>
+      </article>
+
+      <article class="bg-darkcard rounded-xl p-6 flex items-center gap-6 shadow-lg transform transition hover:-translate-y-2">
+        <img src="img/Hugo.png" alt="Hugo" class="w-28 h-28 object-cover rounded-full shadow-md" />
+        <div>
+          <h3 class="font-semibold text-lg">Hugo Romo</h3>
+          <p class="text-sm text-gray-300">Carrera: Desarrollo Web</p>
+          <p class="text-sm text-gray-400 italic">Pasatiempo: Fútbol</p>
+        </div>
+      </article>
+
+      <article class="bg-darkcard rounded-xl p-6 flex items-center gap-6 shadow-lg transform transition hover:-translate-y-2">
+        <img src="img/karla Landazuri.jpg" alt="Karla" class="w-28 h-28 object-cover rounded-full shadow-md" />
+        <div>
+          <h3 class="font-semibold text-lg">Karla Landazuri</h3>
+          <p class="text-sm text-gray-300">Carrera: Desarrollo de Software</p>
+          <p class="text-sm text-gray-400 italic">Pasatiempo: Ver series</p>
+        </div>
+      </article>
+
+      <article class="bg-darkcard rounded-xl p-6 flex items-center gap-6 shadow-lg transform transition hover:-translate-y-2">
+        <img src="img/kenny.jpg" alt="Kenny" class="w-28 h-28 object-cover rounded-full shadow-md" />
+        <div>
+          <h3 class="font-semibold text-lg">Kenny Larrea</h3>
+          <p class="text-sm text-gray-300">Carrera: Desarrollo de Software</p>
+          <p class="text-sm text-gray-400 italic">Pasatiempo: Caminar</p>
+        </div>
+      </article>
+
+      <article class="bg-darkcard rounded-xl p-6 flex items-center gap-6 shadow-lg transform transition hover:-translate-y-2">
+        <img src="img/alberto.png" alt="Alberto" class="w-28 h-28 object-cover rounded-full shadow-md" />
+        <div>
+          <h3 class="font-semibold text-lg">Alberto Mora</h3>
+          <p class="text-sm text-gray-300">Carrera: Desarrollo de Software</p>
+          <p class="text-sm text-gray-400 italic">Pasatiempo: Videojuegos</p>
+        </div>
+      </article>
+
+      <article class="bg-darkcard rounded-xl p-6 flex items-center gap-6 shadow-lg transform transition hover:-translate-y-2">
+        <img src="img/luis.jpg" alt="Luis" class="w-28 h-28 object-cover rounded-full shadow-md" />
+        <div>
+          <h3 class="font-semibold text-lg">Luis Cajamarca</h3>
+          <p class="text-sm text-gray-300">Carrera: Desarrollo de Software</p>
+          <p class="text-sm text-gray-400 italic">Pasatiempo: Leer</p>
+        </div>
+      </article>
+
+      <article class="bg-darkcard rounded-xl p-6 flex items-center gap-6 shadow-lg transform transition hover:-translate-y-2">
+        <img src="img/ferney.jpg" alt="Ferney" class="w-28 h-28 object-cover rounded-full shadow-md" />
+        <div>
+          <h3 class="font-semibold text-lg">Ferney Ruales</h3>
+          <p class="text-sm text-gray-300">Carrera: Desarrollo de Software</p>
+          <p class="text-sm text-gray-400 italic">Pasatiempo: Comer</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-black/80 text-gray-300 py-8 mt-8">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+      <h2 class="text-neonblue font-bold text-xl">Universidad Espíritu Santo</h2>
+      <p>Carrera: Desarrollo de Software — Guayaquil, Ecuador</p>
+      <hr class="border-gray-700 my-4" />
+      <small class="text-gray-500">&copy; 2025 Universidad Espíritu Santo. Todos los derechos reservados.</small>
+    </div>
+  </footer>
+</body>
+</html>
+
+
